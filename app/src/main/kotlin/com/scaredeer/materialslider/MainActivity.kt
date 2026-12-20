@@ -39,14 +39,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            AppTheme {
-                PairedSlider()
-            }
-        }
+        setContent { AppTheme { PairedSlider() } }
     }
 }
 
+@Preview(showBackground = true)
 @Composable
 fun PairedSlider() {
     var commonValue by rememberSaveable { mutableFloatStateOf(0.5f) }
@@ -106,7 +103,7 @@ fun PairedSlider() {
                             discreteSliderState.value = commonValue
                         },
                         modifier = Modifier.windowInsetsPadding(
-                                WindowInsets.safeGestures.only(WindowInsetsSides.End)
+                            WindowInsets.safeGestures.only(WindowInsetsSides.End)
                         )
                     ) {
                         Icon(
@@ -180,13 +177,5 @@ fun PairedSlider() {
                 }
             }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PairedSliderPreview() {
-    AppTheme {
-        PairedSlider()
     }
 }
